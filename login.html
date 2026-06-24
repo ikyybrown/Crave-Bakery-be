@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crave Bakery – Member Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #f5ede3;
+      --brown-light: #c9a882;
+      --brown-mid:   #9e6b45;
+      --brown-dark:  #6b3f1f;
+      --card-bg: rgba(185, 148, 112, 0.55);
+      --input-bg: rgba(245, 237, 227, 0.55);
+      --btn-bg:  #7a4a28;
+      --white:   #ffffff;
+      --text-dark: #3a2010;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream);
+      overflow: hidden;
+    }
+
+    /* ── SVG bakery pattern background ── */
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background-color: var(--cream);
+    }
+
+    .bg-pattern svg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.35;
+    }
+
+    /* ── Card ── */
+    .card-wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 480px;
+      padding: 0 20px;
+    }
+
+    /* Logo circle */
+    .logo-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(107,63,31,.25);
+      position: relative;
+      z-index: 2;
+      margin-bottom: -55px;
+      flex-shrink: 0;
+    }
+
+    .logo-circle .logo-inner {
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .logo-circle .logo-inner .brand-crave {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      color: var(--brown-mid);
+      letter-spacing: 1px;
+    }
+
+    .logo-circle .logo-inner .brand-b {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--brown-mid);
+      line-height: 1;
+    }
+
+    .logo-circle .logo-inner .brand-akery {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--brown-dark);
+      letter-spacing: 1px;
+    }
+
+    .logo-circle .logo-inner .brand-sub {
+      font-size: 8px;
+      color: var(--brown-mid);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Login card */
+    .login-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 80px 44px 44px;
+      width: 100%;
+      box-shadow: 0 8px 40px rgba(107,63,31,.18);
+    }
+
+    .login-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 28px;
+      text-shadow: 0 1px 4px rgba(60,20,0,.15);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 50px;
+      border: none;
+      background: var(--input-bg);
+      backdrop-filter: blur(4px);
+      font-size: 14px;
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: background .2s, box-shadow .2s;
+    }
+
+    .field input::placeholder {
+      color: rgba(90,55,25,.55);
+    }
+
+    .field input:focus {
+      background: rgba(245,237,227,.75);
+      box-shadow: 0 0 0 2px var(--brown-mid);
+    }
+
+    .btn-login {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin-top: 24px;
+      border: none;
+      border-radius: 50px;
+      background: var(--btn-bg);
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      box-shadow: 0 4px 16px rgba(107,63,31,.35);
+    }
+
+    .btn-login:hover  { background: #5c3318; }
+    .btn-login:active { transform: scale(.98); }
+
+    .card-footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: rgba(255,255,255,.85);
+    }
+
+    .card-footer a {
+      color: var(--white);
+      font-weight: 500;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* error message (hidden by default) */
+    .error-msg {
+      display: none;
+      color: #ffd6b0;
+      font-size: 12px;
+      margin-top: 6px;
+      padding-left: 10px;
+    }
+    .error-msg.show { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- Bakery illustration background -->
+<div class="bg-pattern">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <style>.ic{fill:none;stroke:#7a4a28;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+    </defs>
+
+    <!-- Croissant top-left -->
+    <g transform="translate(60,60) rotate(-20)">
+      <path class="ic" d="M0,30 Q10,-10 40,0 Q70,10 60,40 Q50,70 20,60 Q-10,50 0,30Z"/>
+      <path class="ic" d="M8,30 Q18,-2 38,6"/>
+      <path class="ic" d="M15,48 Q30,20 52,26"/>
+    </g>
+
+    <!-- Donut top-right -->
+    <g transform="translate(1080,70)">
+      <ellipse class="ic" cx="30" cy="28" rx="28" ry="22"/>
+      <ellipse class="ic" cx="30" cy="28" rx="12" ry="9"/>
+    </g>
+
+    <!-- Baguette bottom-left -->
+    <g transform="translate(30,650) rotate(-30)">
+      <rect class="ic" x="0" y="10" width="120" height="28" rx="14"/>
+      <line class="ic" x1="20" y1="10" x2="30" y2="38"/>
+      <line class="ic" x1="45" y1="10" x2="55" y2="38"/>
+      <line class="ic" x1="70" y1="10" x2="80" y2="38"/>
+      <line class="ic" x1="95" y1="10" x2="100" y2="38"/>
+    </g>
+
+    <!-- Muffin top-left mid -->
+    <g transform="translate(150,320)">
+      <path class="ic" d="M10,40 Q5,20 20,10 Q35,0 50,10 Q65,20 60,40Z"/>
+      <path class="ic" d="M5,40 Q35,50 65,40"/>
+      <path class="ic" d="M20,10 Q35,-5 50,10"/>
+      <circle class="ic" cx="30" cy="18" r="4"/>
+      <circle class="ic" cx="44" cy="22" r="3"/>
+    </g>
+
+    <!-- Cinnamon roll right mid -->
+    <g transform="translate(1080,360)">
+      <circle class="ic" cx="30" cy="30" r="28"/>
+      <path class="ic" d="M30,30 Q40,20 50,30 Q40,40 30,35 Q20,30 25,20 Q35,10 45,20"/>
+    </g>
+
+    <!-- Pretzel bottom-right -->
+    <g transform="translate(1060,620)">
+      <path class="ic" d="M30,0 Q50,0 55,20 Q60,40 40,50 Q20,60 10,45 Q0,30 15,20 Q25,12 35,22 Q45,32 35,42 Q25,52 15,42"/>
+      <circle class="ic" cx="12" cy="60" r="5"/>
+      <circle class="ic" cx="48" cy="60" r="5"/>
+    </g>
+
+    <!-- Bread loaf top-right-ish -->
+    <g transform="translate(900,100)">
+      <path class="ic" d="M0,40 Q0,10 40,8 Q80,6 80,40 L75,60 L5,60Z"/>
+      <path class="ic" d="M15,8 Q40,-4 65,8"/>
+      <line class="ic" x1="20" y1="30" x2="60" y2="30"/>
+    </g>
+
+    <!-- Small rolls scattered -->
+    <g transform="translate(200,120)">
+      <ellipse class="ic" cx="22" cy="18" rx="20" ry="14"/>
+      <path class="ic" d="M8,12 Q22,5 36,12"/>
+    </g>
+    <g transform="translate(920,550)">
+      <ellipse class="ic" cx="22" cy="18" rx="20" ry="14"/>
+      <path class="ic" d="M8,12 Q22,5 36,12"/>
+    </g>
+    <g transform="translate(120,500)">
+      <ellipse class="ic" cx="22" cy="18" rx="20" ry="14"/>
+      <path class="ic" d="M8,12 Q22,5 36,12"/>
+    </g>
+
+    <!-- Croissant bottom right -->
+    <g transform="translate(980,700) rotate(15)">
+      <path class="ic" d="M0,30 Q10,-10 40,0 Q70,10 60,40 Q50,70 20,60 Q-10,50 0,30Z"/>
+      <path class="ic" d="M8,30 Q18,-2 38,6"/>
+    </g>
+
+    <!-- Toast top center-left -->
+    <g transform="translate(350,60)">
+      <rect class="ic" x="0" y="12" width="50" height="55" rx="6"/>
+      <path class="ic" d="M0,12 Q25,-5 50,12"/>
+    </g>
+
+    <!-- Bagel bottom center -->
+    <g transform="translate(530,700)">
+      <ellipse class="ic" cx="32" cy="26" rx="30" ry="22"/>
+      <ellipse class="ic" cx="32" cy="26" rx="13" ry="10"/>
+    </g>
+
+    <!-- Wheat stalks -->
+    <g transform="translate(780,680)">
+      <line class="ic" x1="20" y1="80" x2="20" y2="10"/>
+      <ellipse class="ic" cx="20" cy="10" rx="6" ry="10"/>
+      <ellipse class="ic" cx="10" cy="30" rx="6" ry="10" transform="rotate(-30,10,30)"/>
+      <ellipse class="ic" cx="30" cy="30" rx="6" ry="10" transform="rotate(30,30,30)"/>
+      <ellipse class="ic" cx="12" cy="50" rx="6" ry="10" transform="rotate(-30,12,50)"/>
+      <ellipse class="ic" cx="28" cy="50" rx="6" ry="10" transform="rotate(30,28,50)"/>
+    </g>
+
+  </svg>
+</div>
+
+<!-- ── Main card ── -->
+<div class="card-wrapper">
+  <!-- Logo -->
+  <div class="logo-circle">
+    <div class="logo-inner">
+      <div class="brand-crave">Cravè</div>
+      <div style="display:flex;align-items:baseline;justify-content:center;gap:1px">
+        <span class="brand-b">B</span><span class="brand-akery">akery</span>
+      </div>
+      <div class="brand-sub">Fresh Bake</div>
+    </div>
+  </div>
+
+  <!-- Card -->
+  <div class="login-card">
+    <h1>Member login</h1>
+
+    <div class="field">
+      <input type="text" id="username" placeholder="Masukkan teks.." autocomplete="username"/>
+      <div class="error-msg" id="err-user">Username tidak boleh kosong.</div>
+    </div>
+
+    <div class="field">
+      <input type="password" id="password" placeholder="•••••••" autocomplete="current-password"/>
+      <div class="error-msg" id="err-pass">Password tidak boleh kosong.</div>
+    </div>
+
+    <button class="btn-login" onclick="handleLogin()">Login</button>
+
+    <div class="card-footer">
+      Belum punya akun? <a onclick="alert('Fitur registrasi segera hadir!')">Daftar di sini</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function handleLogin() {
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value.trim();
+    const eu = document.getElementById('err-user');
+    const ep = document.getElementById('err-pass');
+    let ok = true;
+
+    eu.classList.toggle('show', !u);
+    ep.classList.toggle('show', !p);
+    if (!u || !p) return;
+
+    // Demo credentials (username: admin atau kasir1 | password: admin123)
+    const valid = (u === 'admin' || u === 'kasir1') && p === 'admin123';
+    if (valid) {
+      localStorage.setItem('cb_user', u);
+      window.location.href = 'kasir.html';
+    } else {
+      eu.textContent = 'Username atau password salah.';
+      eu.classList.add('show');
+    }
+  }
+
+  // Enter key support
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+</script>
+</body>
+</html>
